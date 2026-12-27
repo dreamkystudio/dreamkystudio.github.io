@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>흥망의 선택 : 삼국지 — 개발 중</title>
+<meta name="description" content="수락이냐 거부냐. 한 번의 결정이 나라의 운명을 정합니다. 인재를 모아 침공을 막아내는 삼국지 전략 게임. 지금 개발하고 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="흥망의 선택 : 삼국지">
+<meta property="og:description" content="한 번의 결정이 나라의 운명을 정한다. 개발 중.">
+<meta property="og:url" content="https://dreamkystudio.github.io/threekingdoms/">
+<meta property="og:image" content="https://dreamkystudio.github.io/threekingdoms/img/share.jpg?v=1">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dreamkystudio.github.io/threekingdoms/">
+<meta name="theme-color" content="#1a0f0c">
+<link rel="icon" href="img/icon.png">
+<!--
+  「흥망의 선택 : 삼국지」 소개 쪽 (개발 중). 기획: docs/PJ_Kingdom/2612/homepage_spec.md (HPK-D-#)
+  * 파일 하나에 모양과 동작이 다 들어 있다. 그림은 build_site.py가 img/에 만든다
+  * 바깥 글꼴 · 방문 기록 수집 · 바깥 영상을 쓰지 않는다 (HPK-D-6). 쿠키 동의 창이 필요 없다
+  * 글은 태그 안이 한국어, data-en · data-zh · data-ja가 영어 · 번체 · 일본어다 (HPK-D-4)
+  * 회사 홈페이지(dreamkystudio.github.io)의 threekingdoms/ 폴더에 올라간다. 왼쪽 위 회사 로고는 메인으로 가고,
+    그림은 메인의 것(../img/studio_logo.webp)을 쓴다. 그래서 이 폴더만 따로 열면 로고가 보이지 않는다 (HPK-D-11)
+  * 출시일과 받기 단추는 없다. 정해진 것이 없기 때문이다 (HPK-D-3)
+-->
+<style>
+:root{--ink:#1a0f0c;--ink2:#2a1712;--paper:#f4e6c8;--gold:#e8c27a;--red:#a3221a;--dim:#bfa98a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);line-height:1.7;
+  font-family:"Noto Serif KR","Noto Serif TC","Noto Serif JP","Nanum Myeongjo","Batang","Yu Mincho","PMingLiU",Georgia,serif;
+  -webkit-text-size-adjust:100%;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold)}
+
+/* 언어 단추: 첫 화면 오른쪽 위. 내려도 따라오게 했더니 휴대폰에서 제목을 가렸다 */
+.lang{position:absolute;top:10px;right:10px;z-index:20;display:flex;gap:4px;background:rgba(26,15,12,.78);
+  border:1px solid rgba(232,194,122,.35);border-radius:999px;padding:4px}
+.lang button{font:inherit;font-size:13px;color:var(--dim);background:none;border:0;border-radius:999px;padding:4px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--red);color:#fff}
+
+/* 회사 로고: 누르면 게임 목록으로 간다. 크기와 자리는 다른 게임 쪽과 같다 (HPK-D-11) */
+.studio{position:absolute;z-index:5;top:10px;left:clamp(12px,4vw,40px)}
+.studio img{height:54px;width:auto}
+@media (max-width:699px){.studio img{height:46px}}
+
+/* 첫 화면 */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;
+  background:linear-gradient(rgba(26,15,12,.25),rgba(26,15,12,.1) 35%,var(--ink) 97%),url(img/bg_war.jpg) center top/cover no-repeat;
+  padding:64px 16px 0;overflow:hidden}
+.badge{display:inline-block;background:var(--red);color:#fff;font-size:15px;letter-spacing:.25em;text-indent:.25em;
+  padding:5px 18px;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.logo{width:min(560px,88vw);margin:14px auto 0;filter:drop-shadow(0 8px 22px rgba(0,0,0,.55))}
+.tag{font-size:clamp(20px,5.2vw,32px);font-weight:700;color:var(--gold);text-shadow:0 2px 6px #000;margin-top:6px;word-break:keep-all}
+.sub{color:var(--paper);opacity:.9;font-size:clamp(14px,3.6vw,17px);margin-top:6px;text-shadow:0 1px 4px #000}
+/* 군주 넷: 얼굴 크기와 눈높이를 맞춘 그림 네 장을 같은 크기로 놓는다 (HPK-D-8). 가운데 둘이 앞, 바깥 둘이 조금 위·뒤.
+   큰 화면에서는 화면 높이에 맞춰 키운다. 폭만 따르면 낮은 화면에서 글을 밀어낸다 */
+.lords{--w:62%;position:relative;width:min(128%,1300px,max(760px,100svh));margin-top:auto;aspect-ratio:100/70;flex:none}
+.lords img{position:absolute;bottom:0;width:var(--w);max-width:none;transform:translateX(-50%)}
+.lords .b1{left:17%;bottom:5%}.lords .b2{left:83%;bottom:5%;transform:translateX(-50%) scaleX(-1)}
+.lords .f1{left:39%}.lords .f2{left:61%}
+@media (min-width:780px){.lords{--w:46%;aspect-ratio:100/52}.lords .b1{left:14%}.lords .f1{left:38%}.lords .f2{left:62%}.lords .b2{left:86%}}
+.lords::after{content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:30%;
+  background:linear-gradient(transparent,var(--ink));pointer-events:none}
+.down{position:absolute;bottom:14px;left:0;right:0;z-index:3;font-size:14px;color:var(--paper);text-shadow:0 1px 4px #000}
+.down i{display:block;width:14px;height:14px;margin:6px auto 0;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  transform:rotate(45deg);animation:nod 1.6s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(7px) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.down i{animation:none}html{scroll-behavior:auto}}
+
+/* 구역 */
+section{max-width:1040px;margin:0 auto;padding:56px 20px}
+h2{font-size:clamp(26px,6.4vw,40px);line-height:1.3;color:var(--gold);word-break:keep-all}
+h2::after{content:"";display:block;width:56px;height:3px;background:var(--red);margin-top:12px}
+p.lead{font-size:clamp(16px,4.1vw,19px);margin-top:16px;word-break:keep-all;max-width:34em}
+.split{display:grid;gap:26px;align-items:center}
+.split .pic{border-radius:6px;overflow:hidden;border:1px solid rgba(232,194,122,.3);box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.split .pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (min-width:780px){
+  .split{grid-template-columns:1fr 1fr;gap:48px}
+  .split.rev .pic{order:2}
+  .split .pic img{aspect-ratio:5/4}
+}
+/* 인물 카드 */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+/* 다섯 장은 휴대폰에서 3 + 2로 놓이므로 아랫줄을 가운데에 둔다 */
+.cards.five{display:flex;flex-wrap:wrap;justify-content:center}
+.cards.five .card{flex:0 0 calc((100% - 24px)/3)}
+@media (min-width:780px){.cards{grid-template-columns:repeat(4,1fr);gap:18px}.cards.five{display:grid;grid-template-columns:repeat(5,1fr)}}
+.card{position:relative;background:linear-gradient(#3a2018,var(--ink2));border:1px solid rgba(232,194,122,.3);border-radius:6px;overflow:hidden}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.card b{position:absolute;left:0;right:0;bottom:0;padding:26px 6px 8px;text-align:center;font-size:clamp(15px,3.8vw,19px);
+  background:linear-gradient(transparent,rgba(26,15,12,.95) 60%);color:#fff}
+.card b small{display:block;font-weight:400;font-size:.78em;color:var(--gold)}
+.band{background:var(--ink2);border-top:1px solid rgba(232,194,122,.18);border-bottom:1px solid rgba(232,194,122,.18)}
+
+footer{text-align:center;padding:60px 20px 70px;background:linear-gradient(var(--ink),#0d0706)}
+footer .badge{margin-bottom:16px}
+footer p{max-width:30em;margin:0 auto;word-break:keep-all}
+footer .small{margin-top:26px;font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<a class="studio" href="../"><img src="../img/studio_logo.webp" width="320" height="145" alt="Dreamky Studio"></a>
+<nav class="lang" aria-label="Language">
+  <button type="button" data-lang="ko">한국어</button>
+  <button type="button" data-lang="en">EN</button>
+  <button type="button" data-lang="zh">繁中</button>
+  <button type="button" data-lang="ja">日本語</button>
+</nav>
+
+<header class="hero">
+  <span class="badge" data-en="IN DEVELOPMENT" data-zh="開發中" data-ja="開発中">개발 중</span>
+  <h1><img class="logo" src="img/logo.webp" width="1040" height="560" alt="흥망의 선택 : 삼국지"></h1>
+  <p class="tag" data-en="One decision decides the fate of your realm" data-zh="一個決定，左右國家的命運" data-ja="ひとつの決断が国の運命を決める">한 번의 결정이 나라의 운명을 정한다</p>
+  <p class="sub" data-en="A Three Kingdoms strategy game" data-zh="三國策略遊戲" data-ja="三国志戦略ゲーム">삼국지 전략 게임</p>
+  <div class="lords" aria-hidden="true">
+    <img class="b1" src="img/hero_yuanshao.webp" width="720" height="850" alt="">
+    <img class="b2" src="img/hero_sunquan.webp" width="720" height="850" alt="">
+    <img class="f1" src="img/hero_liubei.webp" width="720" height="850" alt="">
+    <img class="f2" src="img/hero_caocao.webp" width="720" height="850" alt="">
+  </div>
+  <a class="down" href="#decide" style="text-decoration:none"><span data-en="Scroll down" data-zh="請往下看" data-ja="下へスクロール">아래로 내려 보세요</span><i></i></a>
+</header>
+
+<section id="decide">
+  <div class="split">
+    <div class="pic"><img src="img/scene_decide.jpg" width="900" height="1588" loading="lazy" alt=""></div>
+    <div>
+      <h2 data-en="Accept, or Refuse" data-zh="准奏，還是駁回" data-ja="許すか、退けるか">수락이냐, 거부냐</h2>
+      <p class="lead" data-en="Every three months your ministers come with proposals. Accepting gains you something and costs you something. So does refusing."
+         data-zh="每三個月，臣子們就會帶著議案前來。准奏有所得，也有所失。駁回也是一樣。"
+         data-ja="三か月ごとに、臣下たちが議案を持ってきます。許せば得るものがあり、失うものがあります。退けても同じです。">석 달마다 신하들이 안건을 들고 옵니다. 수락하면 얻는 것이 있고 잃는 것이 있습니다. 거부해도 마찬가지입니다.</p>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+<section>
+  <h2 data-en="Who Will You Be?" data-zh="以誰爭奪天下" data-ja="誰として天下を争うか">누구로 천하를 다툴 것인가</h2>
+  <div class="cards">
+    <div class="card"><img src="img/card_liubei.webp" width="480" height="600" loading="lazy" alt=""><b><span data-en="Liu Bei" data-zh="劉備" data-ja="劉備">유비</span><small data-en="Western Shu" data-zh="西蜀" data-ja="西蜀">서촉</small></b></div>
+    <div class="card"><img src="img/card_caocao.webp" width="480" height="600" loading="lazy" alt=""><b><span data-en="Cao Cao" data-zh="曹操" data-ja="曹操">조조</span><small data-en="Central Plains" data-zh="中原" data-ja="中原">중원</small></b></div>
+    <div class="card"><img src="img/card_sunquan.webp" width="480" height="600" loading="lazy" alt=""><b><span data-en="Sun Quan" data-zh="孫權" data-ja="孫権">손권</span><small data-en="Jiangdong" data-zh="江東" data-ja="江東">강동</small></b></div>
+    <div class="card"><img src="img/card_yuanshao.webp" width="480" height="600" loading="lazy" alt=""><b><span data-en="Yuan Shao" data-zh="袁紹" data-ja="袁紹">원소</span><small data-en="Hebei" data-zh="河北" data-ja="河北">하북</small></b></div>
+  </div>
+</section>
+</div>
+
+<section>
+  <h2 data-en="100 Talents. Your Best Team?" data-zh="人才百名，最強組合是？" data-ja="人材は100人、最高の組み合わせは？">100명의 인재, 최고의 조합은?</h2>
+  <p class="lead" data-en="Only six can serve at your side. Whom will you recruit, and when?"
+     data-zh="能留在身邊的臣子只有六人。要用誰，何時用？"
+     data-ja="そばに置ける臣下は六人だけ。誰を、いつ登用しますか？">곁에 둘 수 있는 신하는 여섯 명뿐입니다. 누구를, 언제 등용하겠습니까?</p>
+  <div class="cards five">
+    <div class="card"><img src="img/card_guanyu.webp" width="480" height="600" loading="lazy" alt=""><b data-en="Guan Yu" data-zh="關羽" data-ja="関羽">관우</b></div>
+    <div class="card"><img src="img/card_zhugeliang.webp" width="480" height="600" loading="lazy" alt=""><b data-en="Zhuge Liang" data-zh="諸葛亮" data-ja="諸葛亮">제갈량</b></div>
+    <div class="card"><img src="img/card_diaochan.webp" width="480" height="600" loading="lazy" alt=""><b data-en="Diao Chan" data-zh="貂蟬" data-ja="貂蝉">초선</b></div>
+    <div class="card"><img src="img/card_zhangliao.webp" width="480" height="600" loading="lazy" alt=""><b data-en="Zhang Liao" data-zh="張遼" data-ja="張遼">장료</b></div>
+    <div class="card"><img src="img/card_lubu.webp" width="480" height="600" loading="lazy" alt=""><b data-en="Lu Bu" data-zh="呂布" data-ja="呂布">여포</b></div>
+  </div>
+</section>
+
+<div class="band">
+<section>
+  <div class="split rev">
+    <div class="pic"><img src="img/scene_invade.jpg" width="900" height="1588" loading="lazy" alt=""></div>
+    <div>
+      <h2 data-en="The Enemy Is at the Walls" data-zh="敵軍已兵臨城下" data-ja="敵が城壁の前まで来た">적이 성벽 앞까지 왔다</h2>
+      <p class="lead" data-en="Bandits, northern horsemen, the tyrant Dong Zhuo, and the rival lords who want the land for themselves. You hold as well as you prepared."
+         data-zh="盜賊、北方的騎兵、暴君董卓，以及覬覦天下的其他君主。準備多少，就能守住多少。"
+         data-ja="賊の群れ、北方の騎兵、暴君・董卓、そして天下を狙うほかの君主たち。備えた分だけ防げます。">도적 떼와 북방의 기병, 폭군 동탁, 그리고 천하를 노리는 다른 군주들. 준비한 만큼 막아냅니다.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<section>
+  <div class="split">
+    <div class="pic"><img src="img/scene_emperor.jpg" width="900" height="1588" loading="lazy" alt=""></div>
+    <div>
+      <h2 data-en="From Officer to Emperor" data-zh="從縣尉到皇帝" data-ja="県尉から皇帝まで">현위에서 황제까지</h2>
+      <p class="lead" data-en="As your realm's renown rises, so does your rank. Will your realm go down in history?"
+         data-zh="國家的名望提升，爵位也隨之提升。你的國家能否名留青史？"
+         data-ja="国の名声が上がれば、位も上がります。あなたの国は歴史に残るでしょうか。">나라의 명성이 오르면 작위가 오릅니다. 당신의 나라는 역사에 남을 것인가.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="badge" data-en="IN DEVELOPMENT" data-zh="開發中" data-ja="開発中">개발 중</span>
+  <p data-en="We are building this game now. News will be posted on this page."
+     data-zh="遊戲正在開發中。最新消息將在本頁面公布。"
+     data-ja="ただいま開発中です。お知らせはこのページでお伝えします。">지금 만들고 있습니다. 소식은 이 페이지에서 알려 드립니다.</p>
+  <p class="small">© Dreamky Studio</p>
+</footer>
+
+<script>
+// 언어 고르기 (HPK-D-4). 순서: 주소의 ?lang= → 전에 고른 것 → 기기 언어. 없는 언어와 간체는 영어
+// 고른 언어는 회사 홈페이지의 다른 쪽과 같은 이름("lang")과 같은 값(ko · en · zh-Hant · ja …)으로 적어, 메인에서 고른 것이 이어진다 (HPK-D-11)
+(function(){
+  var LANGS=["ko","en","zh","ja"], HTML={ko:"ko",en:"en",zh:"zh-Hant",ja:"ja"};
+  var TITLE={ko:"흥망의 선택 : 삼국지 — 개발 중",en:"Rise or Fall: Three Kingdoms — In Development",zh:"興亡的抉擇：三國志 — 開發中",ja:"興亡の選択：三国志 — 開発中"};
+  var nodes=document.querySelectorAll("[data-en]");
+  // 한국어는 태그 안의 글이 원본이라, 다른 언어로 바꾸기 전에 따로 적어 둔다
+  nodes.forEach(function(n){n.setAttribute("data-ko",n.textContent)});
+  function device(){
+    var l=(navigator.language||"en").toLowerCase();
+    if(l.indexOf("ko")===0)return "ko";
+    if(l.indexOf("ja")===0)return "ja";
+    if(l==="zh-tw"||l==="zh-hk"||l==="zh-mo"||l.indexOf("zh-hant")===0)return "zh";
+    return "en";
+  }
+  function mine(l){l=(l||"").toLowerCase();return l==="zh-hant"?"zh":l}                 // 홈페이지의 값 → 이 쪽의 값
+  function saved(){try{return mine(localStorage.getItem("lang"))||null}catch(e){return null}}   // 저장이 막힌 브라우저에서도 화면은 나와야 한다
+  function set(lang,keep){
+    if(LANGS.indexOf(lang)<0)lang="en";
+    nodes.forEach(function(n){n.textContent=n.getAttribute("data-"+lang)||n.getAttribute("data-en")});
+    document.documentElement.lang=HTML[lang];
+    document.title=TITLE[lang];
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===lang)});
+    if(keep){try{localStorage.setItem("lang",HTML[lang])}catch(e){}}
+  }
+  var q=new URLSearchParams(location.search).get("lang");
+  set(mine(q)||saved()||device(),false);
+  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.lang,true)})});
+})();
+</script>
+</body>
+</html>
