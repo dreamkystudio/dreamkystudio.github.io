@@ -18,17 +18,24 @@
 <link rel="icon" href="img/icon_studio.png">
 <link rel="apple-touch-icon" href="img/icon_studio.png">
 <link rel="preload" href="fonts/NotoSansKR-Black.woff" as="font" type="font/woff" crossorigin>
+<script src="lang.js?v=58650fa5"></script>
 <style>
 @font-face { font-family:"Noto Sans KR Site"; font-weight:900; src:url(fonts/NotoSansKR-Black.woff) format("woff"); font-display:swap; }
 @font-face { font-family:"Noto Sans KR Site"; font-weight:500; src:url(fonts/NotoSansKR-Medium.woff) format("woff"); font-display:swap; }
 @font-face { font-family:"Noto Sans TC Site"; font-weight:900; src:url(fonts/NotoSansTC-Black.woff) format("woff"); font-display:swap; }
 @font-face { font-family:"Noto Sans TC Site"; font-weight:500; src:url(fonts/NotoSansTC-Medium.woff) format("woff"); font-display:swap; }
+@font-face { font-family:"Noto Sans SC Site"; font-weight:900; src:url(fonts/NotoSansSC-Black.woff) format("woff"); font-display:swap; }
+@font-face { font-family:"Noto Sans SC Site"; font-weight:500; src:url(fonts/NotoSansSC-Medium.woff) format("woff"); font-display:swap; }
+@font-face { font-family:"Noto Sans JP Site"; font-weight:900; src:url(fonts/NotoSansJP-Black.woff) format("woff"); font-display:swap; }
+@font-face { font-family:"Noto Sans JP Site"; font-weight:500; src:url(fonts/NotoSansJP-Medium.woff) format("woff"); font-display:swap; }
 /* 색은 회사 로고에서: 게임 시작 화면 배경의 연노랑, 로고 글자의 분홍, 읽기 좋은 짙은 자주 */
 :root { --sun:#ffe88f; --cream:#fffaf0; --pink:#ee5d93; --ink:#4a1238; --line:rgba(74,18,56,.28); --pad:clamp(20px,6vw,88px); }
 * { box-sizing:border-box; margin:0; }
 html { -webkit-text-size-adjust:100%; }
 body { min-height:100svh; display:flex; flex-direction:column; font:500 18px/1.6 "Noto Sans KR Site",system-ui,sans-serif; color:var(--ink); background:var(--sun); word-break:keep-all; overflow-wrap:break-word; }
 html[lang="zh-Hant"] body { font-family:"Noto Sans TC Site","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; word-break:normal; }
+html[lang="zh-Hans"] body { font-family:"Noto Sans SC Site","PingFang SC","Microsoft YaHei",system-ui,sans-serif; word-break:normal; }
+html[lang="ja"] body { font-family:"Noto Sans JP Site","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif; word-break:normal; word-break:auto-phrase; }
 img { display:block; max-width:100%; height:auto; }
 a { color:inherit; }
 :focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
@@ -65,14 +72,17 @@ footer a { min-height:44px; display:inline-flex; align-items:center; }
   footer span { width:100%; }
 }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+/* 가장 긴 언어 이름이 아니라 지금 고른 이름만큼만 넓게. 모르는 브라우저는 최대 너비로 로고와 겹치지 않게 */
+.lang { field-sizing:content; max-width:calc(100vw - var(--pad)*2 - 124px); text-overflow:ellipsis; }
+@media (max-width:399px) { .lang { font-size:15px; padding:0 30px 0 13px; background-position:right 12px center; } }
 </style>
 </head>
 <body>
 <!-- 메인 = 게임 목록 (HP-D-16). 게임을 더할 때: 새 폴더(예: newgame/index.html)를 만들고 .list에 li를 하나 더함.
-     문구: 태그 안이 영어(기본), data-ko가 한국어, data-zh가 번체. 고친 뒤 python Tools/homepage/build_site.py -->
+     문구: 태그 안이 영어(기본)이고 data-t가 붙은 것만 번역됨. 번역은 Tools/homepage/strings.csv. 고친 뒤 python Tools/homepage/build_site.py -->
 <header><div class="in">
   <a href="./"><img src="img/studio_logo.webp" width="320" height="145" alt="Dreamky Studio"></a>
-  <select class="lang" aria-label="Language"><option value="ko" lang="ko">한국어</option><option value="en" lang="en" selected>English</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></select>
+  <select class="lang" aria-label="Language"></select>
 </div></header>
 <main class="in">
   <h1>GAMES</h1>
@@ -80,33 +90,17 @@ footer a { min-height:44px; display:inline-flex; align-items:center; }
     <li><a href="popstar/">
       <div class="txt">
         <h2>Idle Pop Star</h2>
-        <p class="en" data-ko="월드스타 키우기" data-zh="Idol Clicker">Idol Clicker</p>
-        <p class="kind"><span data-ko="방치형 클리커" data-zh="放置點擊">Idle clicker</span><span data-ko="안드로이드" data-zh="Android">Android</span></p>
-        <span class="go"><span data-ko="자세히 보기" data-zh="查看更多">See more</span><svg viewBox="0 0 44 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h40L31 2"/></svg></span>
+        <p class="en" data-t>Idol Clicker</p>
+        <p class="kind"><span data-t>Idle clicker</span><span data-t>Android</span></p>
+        <span class="go"><span data-t>See more</span><svg viewBox="0 0 44 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h40L31 2"/></svg></span>
       </div>
       <div class="pic"><img src="img/share.jpg?v=2" width="1200" height="630" alt=""></div>
     </a></li>
   </ul>
 </main>
-<footer><div class="in"><span>© 2026 Dreamky Studio</span><a href="privacy.html" data-ko="개인정보 처리방침" data-zh="隱私權政策">Privacy Policy</a><a href="mailto:dreamky.studio@gmail.com">dreamky.studio@gmail.com</a></div></footer>
+<footer><div class="in"><span>© 2026 Dreamky Studio</span><a href="privacy.html" data-t>Privacy Policy</a><a href="mailto:dreamky.studio@gmail.com">dreamky.studio@gmail.com</a></div></footer>
 <script>
-// 언어: 게임 페이지와 같은 규칙, 같은 저장 이름(lang)이라 한 번 고르면 양쪽에 이어짐
-const words = [...document.querySelectorAll("[data-ko]")].map((el) => [el, { en: el.textContent, ko: el.dataset.ko, "zh-Hant": el.dataset.zh }]);
-const menu = document.querySelector(".lang");
-function pickLang(code) {
-  const c = (code || "").toLowerCase();
-  if (c.startsWith("ko")) return "ko";
-  if (c.startsWith("zh") && !/hans|-cn|-sg/.test(c)) return "zh-Hant";
-  return "en";
-}
-function setLang(lang) {
-  document.documentElement.lang = menu.value = lang;
-  for (const [el, text] of words) el.textContent = text[lang];
-}
-let saved = null;
-try { saved = localStorage.getItem("lang"); } catch {} // 저장이 막힌 브라우저에서도 화면은 나와야 함
-setLang(pickLang(new URLSearchParams(location.search).get("lang") || saved || navigator.language));
-menu.addEventListener("change", () => { setLang(menu.value); try { localStorage.setItem("lang", menu.value); } catch {} });
+startLang(); // 언어: lang.js (문구는 Tools/homepage/strings.csv)
 </script>
 </body>
 </html>
